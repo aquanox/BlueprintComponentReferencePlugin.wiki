@@ -41,9 +41,9 @@ Array usage:
 
 ## Code Usage
 
-All `Blueprint Component Reference` primary functions located in `BlueprintComponentReference` module `BlueprintComponentReference.h` file. 
+All plugin primary functions located in `BlueprintComponentReference` module `BlueprintComponentReference.h` file. 
 
-Setup:
+Module Setup:
 - Enable `Blueprint Component Reference Plugin` in Project Plugin Settings
 - Add `BlueprintComponentReference` module dependency in appropriate `Build.cs` file
 - Include `BlueprintComponentReference.h` header for the `FBlueprintComponentReference` type.
