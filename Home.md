@@ -112,8 +112,6 @@ To add plugin features in project following steps are necessary:
 - Add `BlueprintComponentReference` module dependency in appropriate `Build.cs` file
 - Use `BlueprintComponentReference.h` header file for the `FBlueprintComponentReference` type
 
-`FBlueprintComponentReference` type can be used as a single property, array or map value.
-
 Component selection rules and other traits can be specified with metadata specifiers. Latest list of specifiers can be found [here](../blob/main/Source/BlueprintComponentReference/BlueprintComponentReference.h#L30)
 
 More examples can be found in [`BlueprintComponentReferenceTests` module](../tree/main/Source/BlueprintComponentReferenceTests).
