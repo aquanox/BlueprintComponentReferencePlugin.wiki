@@ -43,10 +43,10 @@ Array usage:
 
 All plugin primary functions located in `BlueprintComponentReference` module `BlueprintComponentReference.h` file. 
 
-Module Setup:
-- Enable `Blueprint Component Reference Plugin` in Project Plugin Settings
+To add plugin features in project following steps are necessary:
+- Enable `Blueprint Component Reference Plugin` in Plugin Settings
 - Add `BlueprintComponentReference` module dependency in appropriate `Build.cs` file
-- Include `BlueprintComponentReference.h` header for the `FBlueprintComponentReference` type.
+- Use `BlueprintComponentReference.h` header file for the `FBlueprintComponentReference` type
 
 `FBlueprintComponentReference` type can be used as a single property, array or map value.
 
