@@ -27,14 +27,16 @@ Plugin provides following Blueprint API:
 - Component reference state can be checked with `Is Valid Component Reference` and  `Is Null Component Reference` nodes
 - Component basic equality and ToString conversion operators
 
-Basic example: 
+Basic usage: 
 - Create new variable of `Blueprint Component Reference` type in Blueprint
 - In variable properties configure component selection rules and other traits
+- Assign value to variable in details panel
 - Locate referenced component within actor by using `Get Referenced Component` or `Find Referenced Component` nodes
 
-Array example: 
+Array usage: 
 - Create new array variable of `Blueprint Component Reference` type in Blueprint
 - In variable properties configure component selection rules and other traits
+- Assign value to variable in details panel
 - Locate referenced components within actor by using `Get Referenced Components` node
 
 ## Code Usage
