@@ -50,7 +50,7 @@ Setup:
 
 Component selection rules and other traits can be specified with metadata specifiers. Latest list of specifiers can be found [here](../blob/main/Source/BlueprintComponentReference/BlueprintComponentReference.h#L30)
 
-`
+```
     /* Reference to any actor component */
     UPROPERTY(EditAnywhere, BlueprintReadOnly)
     FBlueprintComponentReference SingleComponentReference;
@@ -62,8 +62,7 @@ Component selection rules and other traits can be specified with metadata specif
     /* Map that uses reference as value and restricts to SceneComponents only */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(AllowedClasses="/Script/Engine.SceneComponent"))
     TMap<FGameplayTag, FBlueprintComponentReference> SimpleSceneCompReference;
-
-`
+```
 
 More examples can be found in [`BlueprintComponentReferenceTests` module](../tree/main/Source/BlueprintComponentReferenceTests).
 
