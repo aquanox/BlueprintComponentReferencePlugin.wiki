@@ -4,6 +4,66 @@ Welcome to the Blueprint Component Reference Plugin wiki!
 
 `Blueprint Component Reference` provides a universal way of referencing actor components during design time with component picker UI and rich customization. 
 
+`Blueprint Component Reference` can be used as a single, array or map value variable in following scenarios:
+- Variable directly located in Actor Class or Blueprint. 
+```cpp
+UCLASS()
+class AMyActor : public AActor
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    FBlueprintComponentReference SingleComponentReference;
+};
+```
+- Variable indirectly located in Actor Class or Blueprint. 
+```cpp
+UCLASS()
+class UDemoComponent : public USceneComponent
+{
+     GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    FBlueprintComponentReference AlsoAValidProperty;
+};
+
+USTRUCT()
+struct FRotatingPointsDesc
+{
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(AllowedClasses="/Script/Demo.AttachPointComponent"))
+    FBlueprintComponentReference AttachPoint;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    float RotationSpeed = 0.3f;
+};
+
+UCLASS()
+class AMyActor : public AActor
+{
+     GENERATED_BODY()
+public:
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+    TObjectPtr<UDemoComponent> DemoComponent;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    TArray<FRotatingPointsDesc> RotatingPoints;
+};
+```
+- Variable outside of Actor Blueprint or Class with explicit `ActorClass` parameter
+```cpp
+UCLASS()
+class UDecorationType : public UDataAsset
+{
+     GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(ActorClass="/Script/Demo.PlayerCharacter", AllowedClasses="/Script/Demo.AttachPointComponent"))
+    FBlueprintComponentReference Target;
+};
+```
+
+Component picker does support multiple filtering parameters:
+- Filtering by component class/interface with `AllowedClasses` and `DisallowedClasses` parameters
+- Filtering by component creation method with `ShowNative`, `ShowBlueprint`, `ShowInstanced`, `ShowHidden`, `ShowEditor` parameters
+
 
 ## Installation
 
