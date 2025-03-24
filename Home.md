@@ -23,9 +23,9 @@ There are several ways to install the plugin: from GitHub and from Marketplace (
 ## Blueprint Usage
 
 Plugin provides following Blueprint API:
-- Component search is done with `Get Referenced Component`, `Find Referenced Component`,  `Get Referenced Components` nodes
-- Component reference state can be checked with `Is Valid Component Reference` and  `Is Null Component Reference` nodes
-- Component basic equality and ToString conversion operators
+- Search nodes: `Get Referenced Component`, `Find Referenced Component`,  `Get Referenced Components`
+- State nodes: `Is Valid Component Reference`, `Is Null Component Reference`, `Invalidate Component Reference`
+- Equality and ToString conversion nodes
 
 Basic usage: 
 - Create new variable of `Blueprint Component Reference` type in Blueprint
