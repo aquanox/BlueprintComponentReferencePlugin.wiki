@@ -1,1 +1,69 @@
 Welcome to the Blueprint Component Reference Plugin wiki!
+
+## Overview
+
+`Blueprint Component Reference` provides a universal way of referencing actor components during design time with component picker UI and rich customization. 
+
+
+## Installation
+
+There are several ways to install the plugin: from GitHub and from Marketplace (coming soon).
+
+### From Github
+
+1. Download source code archive from main or `Releases` page
+2. Unpack the contents into "YourProjectFolder/Plugins/BlueprintComponentReferencePlugin" (create if missing)
+3. Activate plugin in editor `Plugins` menu
+
+### From Marketplace (coming soon)
+1. Find plugin in  Unreal Engine  Marketplace under `Code Plugins` category: `Blueprint Component Reference Plugin`
+2. Click on `Download`, launcher would download it for you to specified engine
+3. Activate plugin in editor `Plugins` menu
+
+## Blueprint Usage
+
+Plugin provides following Blueprint API:
+- Component search is done with `Get Referenced Component`, `Find Referenced Component`,  `Get Referenced Components` nodes
+- Component reference state can be checked with `Is Valid Component Reference` and  `Is Null Component Reference` nodes
+- Component basic equality and ToString conversion operators
+
+Basic example: 
+- Create new variable of `Blueprint Component Reference` type in Blueprint
+- In variable properties configure component selection rules and other traits
+- Locate referenced component within actor by using `Get Referenced Component` or `Find Referenced Component` nodes
+
+Array example: 
+- Create new array variable of `Blueprint Component Reference` type in Blueprint
+- In variable properties configure component selection rules and other traits
+- Locate referenced components within actor by using `Get Referenced Components` node
+
+## Code Usage
+
+All `Blueprint Component Reference` primary functions located in `BlueprintComponentReference` module `BlueprintComponentReference.h` file. 
+
+Setup:
+- Enable `Blueprint Component Reference Plugin` in Project Plugin Settings
+- Add `BlueprintComponentReference` module dependency in appropriate `Build.cs` file
+- Include `BlueprintComponentReference.h` header for the `FBlueprintComponentReference` type.
+
+`FBlueprintComponentReference` type can be used as a single property, array or map value.
+
+Component selection rules and other traits can be specified with metadata specifiers. Latest list of specifiers can be found [here](../blob/main/Source/BlueprintComponentReference/BlueprintComponentReference.h#L30)
+
+`
+    /* Reference to any actor component */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    FBlueprintComponentReference SingleComponentReference;
+    
+    /* Array of references to any native component */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(ShowNative=true, ShowBlueprint=false))
+    TArray<FBlueprintComponentReference> TargetComponents;
+    
+    /* Map that uses reference as value and restricts to SceneComponents only */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(AllowedClasses="/Script/Engine.SceneComponent"))
+    TMap<FGameplayTag, FBlueprintComponentReference> SimpleSceneCompReference;
+
+`
+
+More examples can be found in [`BlueprintComponentReferenceTests` module](../tree/main/Source/BlueprintComponentReferenceTests).
+
