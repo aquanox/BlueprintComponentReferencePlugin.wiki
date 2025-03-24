@@ -65,6 +65,19 @@ Component picker does support multiple filtering parameters:
 - Filtering by component creation method with `ShowNative`, `ShowBlueprint`, `ShowInstanced`, `ShowHidden`, `ShowEditor` parameters
 
 
+To query value of `Blueprint Component Reference` a search context is required which is the Actor that component searched in.
+
+In Code it is done with `GetComponent` function call, in Blueprints with `Get Referenced Component` or  `Find Referenced Component` nodes.
+```cpp
+void AMyActor::SomeFunction()
+{
+    if (UMyActorType* Component = Reference.GetComponent<UMyActorType>(/* Search Context */ this))
+    {
+        Component->PerformAction();
+    }
+}
+```
+
 ## Installation
 
 There are several ways to install the plugin: from GitHub and from Marketplace (coming soon).
