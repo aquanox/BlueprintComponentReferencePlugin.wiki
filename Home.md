@@ -20,26 +20,26 @@ There are several ways to install the plugin: from GitHub and from Marketplace (
 2. Click on `Download`, launcher would download it for you to specified engine
 3. Activate plugin in editor `Plugins` menu
 
-## Blueprint Usage
+## Blueprint Usage Examples
 
-Plugin provides following Blueprint API:
-- Search nodes: `Get Referenced Component`, `Find Referenced Component`,  `Get Referenced Components`
-- State nodes: `Is Valid Component Reference`, `Is Null Component Reference`, `Invalidate Component Reference`
-- Equality and ToString conversion nodes
+Plugin provides following Blueprint APIs:
+- Component Search is performed with `Get Referenced Component`, `Find Referenced Component`,  `Get Referenced Components` nodes.
+- Component Reference state can be checked with `Is Valid Component Reference`, `Is Null Component Reference` nodes.
+- Equality and ToString conversion nodes.
 
-Basic usage: 
+Normal Variable: 
 - Create new variable of `Blueprint Component Reference` type in Actor Blueprint
 - In variable properties configure component selection rules and other traits
 - Assign value to variable in details panel
 - Locate referenced component within actor by using `Get Referenced Component` or `Find Referenced Component` nodes
 
-Array usage: 
+Array Variable: 
 - Create new array variable of `Blueprint Component Reference` type in Actor Blueprint
 - In variable properties configure component selection rules and other traits
 - Assign value to variable in details panel
 - Locate referenced components within actor by using `Get Referenced Components` node
 
-## Code Usage
+## Code Usage Examples
 
 All plugin primary functions located in `BlueprintComponentReference` module `BlueprintComponentReference.h` file. 
 
@@ -68,11 +68,11 @@ Component selection rules and other traits can be specified with metadata specif
 
 More examples can be found in [`BlueprintComponentReferenceTests` module](../tree/main/Source/BlueprintComponentReferenceTests).
 
-## Code Usage (Advanced) 
+## Code Usage Examples (Advanced) 
 
 Similar to engine component reference implementation `FBlueprintComponentReference` does not provide internal cache and each call of GetComponent will do resolve/search.
 
-When repeated component search is an issue there are two ways to avoid repeated component search:
+When repeated component search is an issue there are at least two ways to avoid repeated component search:
 - caching search result separately
 - using [`TCachedComponentReference`](../blob/main/Source/BlueprintComponentReference/CachedBlueprintComponentReference.h) helper that wraps `FBlueprintComponentReference` with a weak object pointer to found component.
 
