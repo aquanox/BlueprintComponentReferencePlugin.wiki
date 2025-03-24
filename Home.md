@@ -82,14 +82,28 @@ void AMyActor::SomeFunction()
 }
 ```
 
-### Blueprint
+## Installation
+
+There are several ways to install the plugin: from GitHub and from Marketplace (coming soon).
+
+### From Github
+
+1. Download source code archive from main or `Releases` page
+2. Unpack the contents into "YourProjectFolder/Plugins/BlueprintComponentReferencePlugin" (create if missing)
+3. Activate plugin in editor `Plugins` menu
+
+### From Marketplace
+
+
+
+## Blueprint API
 
 Plugin provides following Blueprint APIs:
 - Component Search is performed with `Get Referenced Component`, `Find Referenced Component`,  `Get Referenced Components` nodes.
 - Component Reference state can be checked with `Is Valid Component Reference`, `Is Null Component Reference` nodes.
 - Equality and ToString conversion nodes.
 
-### Code
+## Native API
 
 All plugin primary functions located in `BlueprintComponentReference` module `BlueprintComponentReference.h` file. 
 
@@ -104,15 +118,6 @@ Component selection rules and other traits can be specified with metadata specif
 
 More examples can be found in [`BlueprintComponentReferenceTests` module](../tree/main/Source/BlueprintComponentReferenceTests).
 
-## Installation
-
-There are several ways to install the plugin: from GitHub and from Marketplace (coming soon).
-
-### From Github
-
-1. Download source code archive from main or `Releases` page
-2. Unpack the contents into "YourProjectFolder/Plugins/BlueprintComponentReferencePlugin" (create if missing)
-3. Activate plugin in editor `Plugins` menu
 
 ## Advanced Usage
 
