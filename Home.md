@@ -62,7 +62,7 @@ public:
 };
 ```
 
-Component picker does support multiple filtering parameters:
+Component picker does support variety of filtering parameters:
 - Filtering by component class/interface with `AllowedClasses` and `DisallowedClasses` parameters
 - Filtering by component creation method with `ShowNative`, `ShowBlueprint`, `ShowInstanced`, `ShowHidden`, `ShowEditor` parameters
 
