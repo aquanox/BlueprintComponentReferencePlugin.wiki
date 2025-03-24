@@ -68,3 +68,15 @@ Component selection rules and other traits can be specified with metadata specif
 
 More examples can be found in [`BlueprintComponentReferenceTests` module](../tree/main/Source/BlueprintComponentReferenceTests).
 
+## Code Usage (Advanced) 
+
+Similar to engine component reference implementation `FBlueprintComponentReference` does not internal cache and each call of GetComponent does a component search. 
+
+When repeated component search is an issue there are two ways to avoid repeated component search:
+- caching search result separately
+- using [`TCachedComponentReference`](../blob/main/Source/BlueprintComponentReference/CachedBlueprintComponentReference.h) helper that wraps `FBlueprintComponentReference` with a weak object pointer to found component.
+
+
+
+
+
