@@ -75,7 +75,7 @@ In Code it is done with `GetComponent` function call, in Blueprints with `Get Re
 ```cpp
 void AMyActor::SomeFunction()
 {
-    if (UMyActorType* Component = Reference.GetComponent<UMyActorType>(/* Search Context */ this))
+    if (UMyComponent* Component = Reference.GetComponent<UMyComponent>(/* Search Context */ this))
     {
         Component->PerformAction();
     }
