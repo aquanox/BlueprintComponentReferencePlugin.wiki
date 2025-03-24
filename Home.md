@@ -114,19 +114,7 @@ There are several ways to install the plugin: from GitHub and from Marketplace (
 2. Unpack the contents into "YourProjectFolder/Plugins/BlueprintComponentReferencePlugin" (create if missing)
 3. Activate plugin in editor `Plugins` menu
 
-### From Marketplace (coming soon)
-1. Find plugin in  Unreal Engine  Marketplace under `Code Plugins` category: `Blueprint Component Reference Plugin`
-2. Click on `Download`, launcher would download it for you to specified engine
-3. Activate plugin in editor `Plugins` menu
-
-## Blueprint Usage Examples
-
-Plugin provides following Blueprint APIs:
-- Component Search is performed with `Get Referenced Component`, `Find Referenced Component`,  `Get Referenced Components` nodes.
-- Component Reference state can be checked with `Is Valid Component Reference`, `Is Null Component Reference` nodes.
-- Equality and ToString conversion nodes.
-
-## Code Usage Examples (Advanced) 
+## Advanced Usage
 
 Similar to engine component reference implementation `FBlueprintComponentReference` does not provide internal cache and each call of GetComponent will do resolve/search.
 
