@@ -70,7 +70,7 @@ More examples can be found in [`BlueprintComponentReferenceTests` module](../tre
 
 ## Code Usage (Advanced) 
 
-Similar to engine component reference implementation `FBlueprintComponentReference` does not internal cache and each call of GetComponent does a component search. 
+Similar to engine component reference implementation `FBlueprintComponentReference` does not provide internal cache and each call of GetComponent will do resolve/search.
 
 When repeated component search is an issue there are two ways to avoid repeated component search:
 - caching search result separately
