@@ -6,7 +6,7 @@ Welcome to the Blueprint Component Reference Plugin wiki!
 
 ### Variable Declaration
 
-`Blueprint Component Reference` can be used as a single, array or map value variable in following scenarios:
+`Blueprint Component Reference` can be used as a single, array, set or map variable in following scenarios:
 - Variable directly located in Actor Class or Blueprint. 
 ```cpp
 UCLASS()
